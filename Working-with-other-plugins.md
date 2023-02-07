@@ -1,3 +1,8 @@
+**NOTICE**:
+
+- You should always check for the latest README/docs before referencing the example code provided below.
+- I have added the commit hash (at the time I'm writing this) for each plugin. Remember to update the commit hash in future updates.
+
 
 ## Work with `nanozuki/tabby.nvim`[@9065c65](https://github.com/nanozuki/tabby.nvim/tree/9065c65138b59ea8182024216a5bbcf0d77baebb)
 
