@@ -30,7 +30,22 @@ suave.setup {
       end,
     },
   },
--- more lines omitted...
+  restore_hooks = {
+    after_source = {
+      function (data)
+        if not data or not data.tabby
+        then return end
+
+        for _, tabh in pairs(vim.api.nvim_list_tabpages()) do
+          local str_tabh = tostring(tabh)
+          if data.tabby[str_tabh] then
+            require('tabby.feature.tab_name').set(tabh, data.tabby[str_tabh])
+          end
+        end
+      end,
+    },
+  },
+}
 ```
 
 
