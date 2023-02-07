@@ -1,5 +1,5 @@
 
-## Work with `nanozuki/tabby.nvim`
+## Work with `nanozuki/tabby.nvim`[@9065c65](https://github.com/nanozuki/tabby.nvim/tree/9065c65138b59ea8182024216a5bbcf0d77baebb)
 
 You can restore those tabpage names, which are generated/specified in the following ways, for `nanozuki/tabby.nvim`:
 
