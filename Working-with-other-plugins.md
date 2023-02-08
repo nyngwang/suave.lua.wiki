@@ -10,6 +10,7 @@ In short, this is the working example: (more explanation below)
 ```lua
 opts.actions = {
   ['default'] = function(selected)
+    if repos[selected[1]] == vim.fn.getcwd(-1, -1) then return end
     local no_DirChanged_DirChangedPre = repos[selected[1]] == vim.fn.getcwd(-1, 0)
     if no_DirChanged_DirChangedPre then require('suave').store_session(true) end
     vim.cmd('cd ' .. repos[selected[1]])
