@@ -3,6 +3,29 @@
 - You should always check for the latest README/docs before referencing the example code provided below.
 - I have added the commit hash (at the time I'm writing this) for each plugin. Remember to update the commit hash in future updates.
 
+## Work with `ibhagwan/fzf-lua`[cddb1c3](https://github.com/ibhagwan/fzf-lua/tree/cddb1c3b23bf6f3e56435410a28e43c2c954b350)
+
+In short, this is the working example: (more explanation below)
+
+```lua
+opts.actions = {
+  ['default'] = function(selected)
+    local no_DirChanged_DirChangedPre = repos[selected[1]] == vim.fn.getcwd(-1, 0)
+    if no_DirChanged_DirChangedPre then require('suave').store_session(true) end
+    vim.cmd('cd ' .. repos[selected[1]])
+    if no_DirChanged_DirChangedPre then require('suave').restore_session(true) end
+  end
+}
+```
+
+### details
+
+Before I encountered an issue(see [#18](https://github.com/nyngwang/suave.lua/issues/18)), I thought everything should work fine by [those `autocmd`s](https://github.com/nyngwang/suave.lua/blob/174287c793c6f9df0f0c2ede0b929032a2342690/lua/suave/utils/autocmd.lua#L24-L71) I provided as they had been working for months without any problem. Then I realized that there is a special case:
+
+> The two events `DirChanged` and `DirChangedPre` won't be triggered, say you try to switch from Project A to Project B, from a tabpage where its tabpage current-directory(`:h current-directory`) has been set to the root of Project B.
+
+That is: Instead of just calling `:cd`, you also need to call `store_session(true)` and `restore_session(true)`  manually when ^ happen, i.e. when `destination == tabpage current-directory`.
+
 
 ## Work with `nanozuki/tabby.nvim`[@9065c65](https://github.com/nanozuki/tabby.nvim/tree/9065c65138b59ea8182024216a5bbcf0d77baebb)
 
