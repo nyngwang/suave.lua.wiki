@@ -20,7 +20,7 @@ for tabnr, tabh in pairs(vim.api.nvim_list_tabpages()) do
 end
 ```
 
-Thus, your `suave.setup` will look like this:
+Thus, your `suave.setup` will look like this: [@174287c](https://github.com/nyngwang/suave.lua/tree/174287c793c6f9df0f0c2ede0b929032a2342690)
 
 ```lua
 suave.setup {
@@ -30,7 +30,7 @@ suave.setup {
         -- always reset.
         data.tabby = {}
         for tabnr, tabh in pairs(vim.api.nvim_list_tabpages()) do
-          data.tabby[tostring(tabnr)] = require('tabby.feature.tab_name').get_raw(tabh)
+          data.tabby[tabnr] = require('tabby.feature.tab_name').get_raw(tabh)
         end
       end,
     },
@@ -41,10 +41,9 @@ suave.setup {
         if not data or not data.tabby
         then return end
 
-        for _, tabh in pairs(vim.api.nvim_list_tabpages()) do
-          local str_tabh = tostring(tabh)
-          if data.tabby[str_tabh] then
-            require('tabby.feature.tab_name').set(tabh, data.tabby[str_tabh])
+        for tabnr, tabh in pairs(vim.api.nvim_list_tabpages()) do
+          if data.tabby[tabnr] then
+            require('tabby.feature.tab_name').set(tabh, data.tabby[tabnr])
           end
         end
       end,
