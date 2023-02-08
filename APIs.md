@@ -10,7 +10,10 @@ local J = require('suave.utils.json')
 -- read the data.
 local succeeded, data = unpack(J.read_from_project_json())
 
--- do your stuff with the data.
+if succeeded then
+  -- do your stuff with the data.
+  ...
+end
 
 -- write the data back.
 J.write_to_project_json(data)
