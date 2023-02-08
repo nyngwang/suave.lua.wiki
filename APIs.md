@@ -1,16 +1,17 @@
 
 
-## project JSON
+## project JSON[@174287c](https://github.com/nyngwang/suave.lua/tree/174287c793c6f9df0f0c2ede0b929032a2342690)
 
 This is an example to access the project JSON data and write it back:
 
 ```lua
 local J = require('suave.utils.json')
 
-
-local project_data = J.read_from_project_json() -- read the data.
+-- read the data.
+local succeeded, data = unpack(J.read_from_project_json())
 
 -- do your stuff with the data.
 
-J.write_to_project_json(project_data) -- write the data back.
+-- write the data back.
+J.write_to_project_json(data)
 ```
