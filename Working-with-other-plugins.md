@@ -3,6 +3,41 @@
 - You should always check for the latest README/docs before referencing the example code provided below.
 - I have added the commit hash (at the time I'm writing this) for each plugin. Remember to update the commit hash in future updates.
 
+
+## Work with `SmiteshP/nvim-navic`[@7e9d2b2](https://github.com/SmiteshP/nvim-navic/tree/7e9d2b2b601149fecdccd11b516acb721e571fe6)
+
+In short, to avoid [Neovim got frozen after restoring from a session](https://github.com/nyngwang/suave.lua/issues/22), you should **NOT** update your WinBars(i.e. by setting `vim.wo.winbar`) on `WinEnter` event. Instead, it's recommended to use `CursorHold` command (since it's triggered much less often than `CursorMoved`), like this:
+
+```lua
+vim.api.nvim_create_autocmd({
+  'CursorHold',
+  'InsertEnter',
+}, {
+  group = curfile_augroup,
+  callback = function()
+    if -- the current filetype/buftype should be excluded.
+    then return end
+
+    -- do your stuff here. (mine for example)
+    local winbar_prefix = string.format('  %s%s  ', vim.fn.expand('%:t'), vim.bo.mod and '*' or '')
+    local guess = 11
+    while
+      vim.api.nvim_win_get_width(vim.api.nvim_get_current_win())
+      - winbar_prefix:len()
+      < navic.get_location({ depth_limit = guess, highlight = false }):len() - 10
+    do
+      guess = guess-1
+    end
+    local winbar_content = navic.get_location({ depth_limit = guess }) or ''
+
+    -- finally, set the value of winbar.
+    vim.wo.winbar = winbar_prefix .. winbar_content .. (winbar_content:len()>1 and ' 🐈' or '🐈')
+  end,
+})
+
+```
+
+
 ## Work with `ibhagwan/fzf-lua`[cddb1c3](https://github.com/ibhagwan/fzf-lua/tree/cddb1c3b23bf6f3e56435410a28e43c2c954b350)
 
 In short, this is the working example: (more explanation below)
