@@ -8,8 +8,8 @@
 
 In short, to avoid [Neovim got frozen after restoring from a session](https://github.com/nyngwang/suave.lua/issues/22), you should **NOT** update your WinBars(i.e. by setting `vim.wo.winbar`) on `WinEnter` event. Instead, it's recommended to use `CursorHold` command since that:
 
-1. It's triggered much less often than `CursorMoved`. So this will increase the performance.
-2. It's definitely not called in the middle of `:source foobar.vim`. So the problem mentioned is avoided.
+1. It's triggered much less often than `CursorMoved`, and thus providing good performance.
+2. It's definitely not called in the middle of `:source foobar.vim`, so we can avoid the problem I just mentioned.
 
 ```lua
 vim.api.nvim_create_autocmd({
